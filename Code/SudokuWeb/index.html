@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Sudoku Game | STM32 NUCLEO-F411RE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+
+<section id="connectionScreen" class="screen active connection-screen" aria-label="STM32 Connection">
+  <div class="connection-inner">
+    <div class="hero-brand">Sudoku <span>Game</span></div>
+    <p class="hero-subtitle">Connect STM32 NUCLEO-F411RE</p>
+    <div class="connection-visual">
+      <img class="usb-cable" src="assets/usb-cable-connected-to-board.svg" alt="USB cable connecting the computer to the STM32 board" />
+      <div class="shield shield-connect" role="group" aria-label="STM32 Nucleo F411RE hardware simulator">
+    <span class="screw screw-tl"></span><span class="screw screw-tr"></span>
+    <span class="screw screw-bl"></span><span class="screw screw-br"></span>
+    <div class="shield-title">STM32 NUCLEO-F411RE</div>
+    <div class="shield-meter-row">
+      <div class="hw-display hw-display-number"><div class="hw-display-label">NUMBER</div><div class="red-number">1</div></div>
+      <div class="hw-display hw-display-select"><div class="hw-display-label">SELECT</div><div class="white-selection">A</div></div>
+      <div class="hw-display hw-display-time"><div class="hw-display-label">TIMER</div>
+        <div class="hw-lamp-list"><div class="lamp-row"><span>5:00</span><i class="lamp lamp-1 active"></i></div><div class="lamp-row"><span>3:45</span><i class="lamp lamp-2 active"></i></div><div class="lamp-row"><span>2:30</span><i class="lamp lamp-3 active"></i></div><div class="lamp-row"><span>1:15</span><i class="lamp lamp-4 active"></i></div></div></div>
+    </div>
+    <div class="shield-control-tray">
+      <div class="hw-knob-box"><span class="hw-knob-label">NUMBER</span>
+        <div class="hw-knob" ><div class="knob-face"><span class="knob-tick"></span></div></div>
+        <span class="hw-knob-bottom">POTENTIOMETER</span></div>
+      <div class="hw-buttons"><div class="hw-key-group"><span class="hw-key-label hw-label-0">COLUMN</span>
+      <button type="button" class="hw-key hw-key-0" disabled aria-label="Column"><img src="assets/button.svg" alt="" /></button>
+      <span class="hw-key-pin">PA10</span></div><div class="hw-key-group"><span class="hw-key-label hw-label-1">ROW</span>
+      <button type="button" class="hw-key hw-key-1" disabled aria-label="Row"><img src="assets/button-2.svg" alt="" /></button>
+      <span class="hw-key-pin">PB3</span></div><div class="hw-key-group"><span class="hw-key-label hw-label-2">PAUSE</span>
+      <button type="button" class="hw-key hw-key-2" disabled aria-label="Pause"><span class="pause-glyph">Ⅱ</span></button>
+      <span class="hw-key-pin">PB5</span></div><div class="hw-key-group"><span class="hw-key-label hw-label-3">CHECK</span>
+      <button type="button" class="hw-key hw-key-3" disabled aria-label="Check"><img src="assets/button-3.svg" alt="" /></button>
+      <span class="hw-key-pin">PB4</span></div></div>
+    </div>
+  </div>
+    </div>
+    <div id="connectionState" class="connection-state disconnected" role="status"><i class="status-dot"></i><span id="connectionStateText">WAITING FOR STM32</span></div>
+    <p id="connectionSubtext" class="connection-subtext">Connect your NUCLEO-F411RE via USB and run the Node.js server.</p>
+    <a id="previewDemoLink" class="preview-link" href="?demo=1">PREVIEW UI WITHOUT STM32 <span>→</span></a>
+  </div>
+</section>
+
+<section id="startScreen" class="screen level-screen" aria-label="Choose Sudoku Level">
+  <div class="level-inner">
+    <div class="hero-brand">Sudoku <span>Game</span></div>
+    <p class="hero-subtitle">Select Level To Start</p>
+    <div class="level-page-layout">
+      <div class="level-card-grid"><button type="button" class="level-card level-card-1" data-demo-command="CMD:LEVEL:4" aria-label="Level 1, 4 by 4, PA10">
+    <span class="level-badge">LEVEL 1</span>
+    <strong class="level-dimension">4 × 4</strong>
+    <div class="preview-grid preview-4" style="--n:4"><span class="preview-cell">1</span><span class="preview-cell preview-box-r preview-empty">·</span><span class="preview-cell">3</span><span class="preview-cell">4</span><span class="preview-cell preview-box-b preview-empty">·</span><span class="preview-cell preview-box-r preview-box-b">2</span><span class="preview-cell preview-box-b">1</span><span class="preview-cell preview-box-b preview-empty">·</span><span class="preview-cell">4</span><span class="preview-cell preview-box-r">3</span><span class="preview-cell">2</span><span class="preview-cell">1</span><span class="preview-cell preview-empty">·</span><span class="preview-cell preview-box-r">1</span><span class="preview-cell">4</span><span class="preview-cell preview-empty">·</span></div>
+    <span class="level-pin">PA10</span>
+    </button><button type="button" class="level-card level-card-2" data-demo-command="CMD:LEVEL:6" aria-label="Level 2, 6 by 6, PB3">
+    <span class="level-badge">LEVEL 2</span>
+    <strong class="level-dimension">6 × 6</strong>
+    <div class="preview-grid preview-6" style="--n:6"><span class="preview-cell">1</span><span class="preview-cell preview-empty">·</span><span class="preview-cell preview-box-r">3</span><span class="preview-cell">4</span><span class="preview-cell">5</span><span class="preview-cell preview-empty">·</span><span class="preview-cell preview-box-b preview-empty">·</span><span class="preview-cell preview-box-b">6</span><span class="preview-cell preview-box-r preview-box-b preview-empty">·</span><span class="preview-cell preview-box-b">2</span><span class="preview-cell preview-box-b preview-empty">·</span><span class="preview-cell preview-box-b">3</span><span class="preview-cell">2</span><span class="preview-cell preview-empty">·</span><span class="preview-cell preview-box-r">4</span><span class="preview-cell">5</span><span class="preview-cell">6</span><span class="preview-cell">1</span><span class="preview-cell preview-box-b">5</span><span class="preview-cell preview-box-b">3</span><span class="preview-cell preview-box-r preview-box-b">1</span><span class="preview-cell preview-box-b preview-empty">·</span><span class="preview-cell preview-box-b">4</span><span class="preview-cell preview-box-b">2</span><span class="preview-cell preview-empty">·</span><span class="preview-cell">2</span><span class="preview-cell preview-box-r preview-empty">·</span><span class="preview-cell">3</span><span class="preview-cell preview-empty">·</span><span class="preview-cell">5</span><span class="preview-cell">4</span><span class="preview-cell preview-empty">·</span><span class="preview-cell preview-box-r">6</span><span class="preview-cell">1</span><span class="preview-cell">2</span><span class="preview-cell preview-empty">·</span></div>
+    <span class="level-pin">PB3</span>
+    </button><button type="button" class="level-card level-card-3" data-demo-command="CMD:LEVEL:9" aria-label="Level 3, 9 by 9, PB5">
+    <span class="level-badge">LEVEL 3</span>
+    <strong class="level-dimension">9 × 9</strong>
+    <div class="preview-grid preview-9" style="--n:9"><span class="preview-cell">5</span><span class="preview-cell">3</span><span class="preview-cell preview-box-r preview-empty">·</span><span class="preview-cell">7</span><span class="preview-cell preview-empty">·</span><span class="preview-cell preview-box-r preview-empty">·</span><span class="preview-cell preview-empty">·</span><span class="preview-cell preview-empty">·</span><span class="preview-cell preview-empty">·</span><span class="preview-cell">6</span><span class="preview-cell preview-empty">·</span><span class="preview-cell preview-box-r preview-empty">·</span><span class="preview-cell">1</span><span class="preview-cell">9</span><span class="preview-cell preview-box-r">5</span><span class="preview-cell preview-empty">·</span><span class="preview-cell preview-empty">·</span><span class="preview-cell preview-empty">·</span><span class="preview-cell preview-box-b preview-empty">·</span><span class="preview-cell preview-box-b">9</span><span class="preview-cell preview-box-r preview-box-b">8</span><span class="preview-cell preview-box-b preview-empty">·</span><span class="preview-cell preview-box-b preview-empty">·</span><span class="preview-cell preview-box-r preview-box-b preview-empty">·</span><span class="preview-cell preview-box-b preview-empty">·</span><span class="preview-cell preview-box-b">6</span><span class="preview-cell preview-box-b preview-empty">·</span><span class="preview-cell">8</span><span class="preview-cell preview-empty">·</span><span class="preview-cell preview-box-r preview-empty">·</span><span class="preview-cell preview-empty">·</span><span class="preview-cell">6</span><span class="preview-cell preview-box-r preview-empty">·</span><span class="preview-cell preview-empty">·</span><span class="preview-cell preview-empty">·</span><span class="preview-cell">3</span><span class="preview-cell">4</span><span class="preview-cell preview-empty">·</span><span class="preview-cell preview-box-r preview-empty">·</span><span class="preview-cell">8</span><span class="preview-cell preview-empty">·</span><span class="preview-cell preview-box-r">3</span><span class="preview-cell preview-empty">·</span><span class="preview-cell preview-empty">·</span><span class="preview-cell">1</span><span class="preview-cell preview-box-b">7</span><span class="preview-cell preview-box-b preview-empty">·</span><span class="preview-cell preview-box-r preview-box-b preview-empty">·</span><span class="preview-cell preview-box-b preview-empty">·</span><span class="preview-cell preview-box-b">2</span><span class="preview-cell preview-box-r preview-box-b preview-empty">·</span><span class="preview-cell preview-box-b preview-empty">·</span><span class="preview-cell preview-box-b preview-empty">·</span><span class="preview-cell preview-box-b">6</span><span class="preview-cell preview-empty">·</span><span class="preview-cell">6</span><span class="preview-cell preview-box-r preview-empty">·</span><span class="preview-cell preview-empty">·</span><span class="preview-cell preview-empty">·</span><span class="preview-cell preview-box-r preview-empty">·</span><span class="preview-cell">2</span><span class="preview-cell">8</span><span class="preview-cell preview-empty">·</span><span class="preview-cell preview-empty">·</span><span class="preview-cell preview-empty">·</span><span class="preview-cell preview-box-r preview-empty">·</span><span class="preview-cell">4</span><span class="preview-cell">1</span><span class="preview-cell preview-box-r">9</span><span class="preview-cell preview-empty">·</span><span class="preview-cell preview-empty">·</span><span class="preview-cell">5</span><span class="preview-cell preview-empty">·</span><span class="preview-cell preview-empty">·</span><span class="preview-cell preview-box-r preview-empty">·</span><span class="preview-cell preview-empty">·</span><span class="preview-cell">8</span><span class="preview-cell preview-box-r preview-empty">·</span><span class="preview-cell preview-empty">·</span><span class="preview-cell">7</span><span class="preview-cell">9</span></div>
+    <span class="level-pin">PB5</span>
+    </button></div>
+      <aside class="level-board-preview"><div class="shield shield-menu" role="group" aria-label="STM32 Nucleo F411RE hardware simulator">
+    <span class="screw screw-tl"></span><span class="screw screw-tr"></span>
+    <span class="screw screw-bl"></span><span class="screw screw-br"></span>
+    <div class="shield-title">STM32 NUCLEO-F411RE</div>
+    <div class="shield-meter-row">
+      <div class="hw-display hw-display-number"><div class="hw-display-label">NUMBER</div><div class="red-number">0</div></div>
+      <div class="hw-display hw-display-select"><div class="hw-display-label">SELECT</div><div class="white-selection">1</div></div>
+      <div class="hw-display hw-display-time"><div class="hw-display-label">TIMER</div>
+        <div class="hw-lamp-list"><div class="lamp-row"><span>5:00</span><i class="lamp lamp-1 active"></i></div><div class="lamp-row"><span>3:45</span><i class="lamp lamp-2 active"></i></div><div class="lamp-row"><span>2:30</span><i class="lamp lamp-3 active"></i></div><div class="lamp-row"><span>1:15</span><i class="lamp lamp-4 active"></i></div></div></div>
+    </div>
+    <div class="shield-control-tray">
+      <div class="hw-knob-box"><span class="hw-knob-label">NUMBER</span>
+        <div class="hw-knob" ><div class="knob-face"><span class="knob-tick"></span></div></div>
+        <span class="hw-knob-bottom">POTENTIOMETER</span></div>
+      <div class="hw-buttons"><div class="hw-key-group"><span class="hw-key-label hw-label-0">LEVEL</span>
+      <button type="button" class="hw-key hw-key-0" data-demo-command="CMD:LEVEL:4" aria-label="Select level 1 (4x4)"><span class="level-key-num">1</span></button>
+      <span class="hw-key-pin">PA10</span></div><div class="hw-key-group"><span class="hw-key-label hw-label-1">&nbsp;</span>
+      <button type="button" class="hw-key hw-key-1" data-demo-command="CMD:LEVEL:6" aria-label="Select level 2 (6x6)"><span class="level-key-num">2</span></button>
+      <span class="hw-key-pin">PB3</span></div><div class="hw-key-group"><span class="hw-key-label hw-label-2">&nbsp;</span>
+      <button type="button" class="hw-key hw-key-2" data-demo-command="CMD:LEVEL:9" aria-label="Select level 3 (9x9)"><span class="level-key-num">3</span></button>
+      <span class="hw-key-pin">PB5</span></div><div class="hw-key-group"><span class="hw-key-label hw-label-3">YES</span>
+      <button type="button" class="hw-key hw-key-3" disabled aria-label="Confirm"><span class="level-key-num check-glyph">✓</span></button>
+      <span class="hw-key-pin">PB4</span></div></div>
+    </div>
+  </div></aside>
+    </div>
+    <p id="connectionText" class="start-hint">WAITING FOR STM32 SERIAL CONNECTION</p>
+  </div>
+</section>
+
+<section id="gameScreen" class="screen game-screen" aria-label="Sudoku Game">
+  <div class="game-topbar">
+    <div class="game-topbar-content">
+      <div class="game-wordmark">Sudoku <strong>Game</strong></div>
+      <div class="game-topbar-meta"><div class="meta-stat"><small>LEVEL</small><b id="levelText">9×9</b></div>
+        <div class="meta-stat"><small>TIMER</small><b id="timeText">5:00</b></div></div>
+    </div>
+  </div>
+  <main class="game-inner">
+    <div class="game-column output-column">
+      <h2 class="section-label label-output">OUTPUT</h2>
+      <div class="board-region" id="boardRegion">
+        <div id="columnLabels" class="column-labels"></div>
+        <div class="board-row"><div id="rowLabels" class="row-labels"></div>
+        <div id="sudokuBoard" class="sudoku-board" aria-label="Sudoku puzzle"></div></div>
+      </div>
+    </div>
+    <div class="game-column input-column">
+      <h2 class="section-label label-input">INPUT</h2>
+      <div class="game-counters">
+        <div class="counter-pill counter-remaining"><span>REMAINING</span><strong id="remainingText">0 / 0</strong></div>
+        <div class="counter-pill counter-mistake"><span>MISTAKE</span><strong id="mistakeText">0 / 3</strong></div>
+      </div>
+      <div class="shield shield-game" role="group" aria-label="STM32 Nucleo F411RE hardware simulator">
+    <span class="screw screw-tl"></span><span class="screw screw-tr"></span>
+    <span class="screw screw-bl"></span><span class="screw screw-br"></span>
+    <div class="shield-title">STM32 NUCLEO-F411RE</div>
+    <div class="shield-meter-row">
+      <div class="hw-display hw-display-number"><div class="hw-display-label">NUMBER</div><div class="red-number"><span id="sevenSegNumber">1</span></div></div>
+      <div class="hw-display hw-display-select"><div class="hw-display-label">SELECT</div><div class="white-selection"><span id="selectedColumn">A</span><span id="selectedRow">1</span></div></div>
+      <div class="hw-display hw-display-time"><div class="hw-display-label">TIMER</div>
+        <div class="hw-lamp-list"><div class="lamp-row"><span>5:00</span><i class="lamp lamp-1 active" id="timeLed1"></i></div><div class="lamp-row"><span>3:45</span><i class="lamp lamp-2 active" id="timeLed2"></i></div><div class="lamp-row"><span>2:30</span><i class="lamp lamp-3 active" id="timeLed3"></i></div><div class="lamp-row"><span>1:15</span><i class="lamp lamp-4 active" id="timeLed4"></i></div></div></div>
+    </div>
+    <div class="shield-control-tray">
+      <div class="hw-knob-box"><span class="hw-knob-label">NUMBER</span>
+        <div class="hw-knob" id="potentiometer"><div class="knob-face"><span id="knobIndicator" class="knob-tick"></span><span id="knobNumber" class="visually-hidden">1</span></div></div>
+        <span class="hw-knob-bottom">POTENTIOMETER</span></div>
+      <div class="hw-buttons"><div class="hw-key-group"><span class="hw-key-label hw-label-0">COLUMN</span>
+      <button type="button" class="hw-key hw-key-0" data-demo-command="CMD:COLUMN" aria-label="Column"><img src="assets/button.svg" alt="" /></button>
+      <span class="hw-key-pin">PA10</span></div><div class="hw-key-group"><span class="hw-key-label hw-label-1">ROW</span>
+      <button type="button" class="hw-key hw-key-1" data-demo-command="CMD:ROW" aria-label="Row"><img src="assets/button-2.svg" alt="" /></button>
+      <span class="hw-key-pin">PB3</span></div><div class="hw-key-group"><span class="hw-key-label hw-label-2">PAUSE</span>
+      <button type="button" class="hw-key hw-key-2" data-demo-command="CMD:PAUSE" aria-label="Pause"><span class="pause-glyph">Ⅱ</span></button>
+      <span class="hw-key-pin">PB5</span></div><div class="hw-key-group"><span class="hw-key-label hw-label-3">CHECK</span>
+      <button type="button" class="hw-key hw-key-3" data-demo-command="CMD:CONFIRM" aria-label="Check"><img src="assets/button-3.svg" alt="" /></button>
+      <span class="hw-key-pin">PB4</span></div></div>
+    </div>
+  </div>
+      <div class="under-shield"><div class="ambient-status"><span class="ambient-label">AMBIENT LIGHT</span><strong id="luxText">WAITING</strong></div>
+        <div class="game-status-foot"><span>STATUS</span><strong id="statusText">SELECT_LEVEL</strong></div></div>
+      <div id="messageBox" class="message-box" role="status" aria-live="polite">WAITING FOR STM32</div>
+      <span id="selectedNumber" class="visually-hidden">1</span>
+    </div>
+  </main>
+</section>
+
+<div id="sleepOverlay" class="sleep-overlay" role="dialog" aria-label="Screen Sleeping">
+  <h2>SCREEN SLEEPING</h2>
+  <p>NO LEVEL SELECT FOR 5 MINs</p>
+  <button type="button" data-demo-action="wake">PRESS ANY BUTTON TO WAKE</button>
+</div>
+
+<div id="pauseOverlay" class="pause-overlay" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+  <div class="modal-panel pause-modal">
+    <h2 id="pauseTitle">GAME PAUSED</h2>
+    <p id="pauseDescription">PRESS RESUME TO CONTINUE</p>
+    <button id="resumeButton" class="modal-action modal-action-blue" type="button" data-demo-command="CMD:PAUSE">RESUME GAME</button>
+  </div>
+</div>
+
+<div id="memeOverlay" class="meme-overlay" role="dialog" aria-modal="true" aria-labelledby="memeHeading">
+  <div class="modal-panel meme-modal">
+    <h2 id="memeHeading" class="meme-heading-mistake">MISTAKE</h2>
+    <div class="meme-image-frame"><img id="memeImage" src="images/mistake1.jpg" alt="Reaction meme" /></div>
+    <button id="memeClose" type="button" class="meme-hint-button" data-demo-action="close-meme"><span id="memeHint">PRESS ANY BUTTON TO WAKE</span></button>
+  </div>
+</div>
+
+<div id="choiceOverlay" class="choice-overlay" role="dialog" aria-modal="true" aria-labelledby="choiceHeading">
+  <div class="modal-panel choice-modal">
+    <h2 id="choiceHeading">LEVEL COMPLETE !</h2>
+    <div id="choiceButtons" class="choice-buttons"></div>
+  </div>
+</div>
+
+<div id="completionOverlay" class="completion-overlay" role="dialog" aria-modal="true" aria-labelledby="completionHeading">
+  <div class="modal-panel completion-modal">
+    <h2 id="completionHeading">CONGRATULATIONS!</h2>
+    <p>ALL LEVELS COMPLETE</p>
+    <button id="completionReturn" class="modal-action modal-action-blue" type="button" data-demo-action="close-completion">PRESS ANY BUTTON</button>
+  </div>
+</div>
+
+<div id="demoTools" class="demo-tools" hidden><strong>DEMO CONTROLS</strong></div>
+<script src="app.js"></script>
+</body>
+</html>

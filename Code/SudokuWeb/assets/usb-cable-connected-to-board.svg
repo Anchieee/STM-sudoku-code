@@ -1,0 +1,28 @@
+<svg width="500" height="470" viewBox="0 0 500 470" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_d_52_303)">
+<path d="M430 48C325 48 175 12 112 80C41.9999 150 47.9999 235 91.9999 308C122 361 160 410 220 410" stroke="#1B72AA" stroke-width="14" stroke-linecap="round"/>
+</g>
+<rect x="430" y="29" width="45" height="38" rx="7" fill="#00649C"/>
+<rect x="475" y="33" width="13" height="30" rx="3" fill="#B5C0CC"/>
+<rect x="412" y="36" width="20" height="24" rx="5" fill="#066AA2"/>
+<rect x="483" y="31" width="7" height="34" rx="2" fill="#0D1C2A"/>
+<rect x="216" y="392" width="65" height="36" rx="7" fill="#00649C"/>
+<rect x="279" y="394" width="39" height="32" rx="3" fill="#BCC6D3"/>
+<rect x="309" y="398" width="7" height="24" rx="1" fill="#4A515B"/>
+<rect x="287" y="401" width="8" height="5" rx="1" fill="#3E4652"/>
+<rect x="287" y="415" width="8" height="5" rx="1" fill="#3E4652"/>
+<rect x="230" y="398" width="3" height="24" rx="1" fill="#2C79AF"/>
+<rect x="239" y="398" width="3" height="24" rx="1" fill="#2C79AF"/>
+<rect x="248" y="398" width="3" height="24" rx="1" fill="#2C79AF"/>
+<defs>
+<filter id="filter0_d_52_303" x="45.0875" y="29.4783" width="398.912" height="399.522" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="5"/>
+<feGaussianBlur stdDeviation="3.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.16 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_52_303"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_52_303" result="shape"/>
+</filter>
+</defs>
+</svg>
